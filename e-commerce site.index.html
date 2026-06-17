@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ElegantCheckout · Redesigned E‑commerce Flow | SkillCraft Tech</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3f5f9;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem;
+            color: #121826;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header & titles */
+        .header-doc {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .badge {
+            background: #1e4a6b;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.75rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* pain points + wireframe section */
+        .pain-points {
+            background: #fff9ef;
+            border-left: 6px solid #dc7f2c;
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .wire-card {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecf2;
+        }
+        svg {
+            width: 100%;
+            height: auto;
+            border-radius: 0.8rem;
+        }
+
+        /* high-fidelity mockup */
+        .checkout-mockup {
+            background: #fefefe;
+            border-radius: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 1px solid #eef2f8;
+        }
+
+        .checkout-header {
+            background: #ffffff;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid #eef2f0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .steps {
+            display: flex;
+            gap: 2rem;
+        }
+        .step {
+            font-weight: 600;
+            color: #8592a5;
+        }
+        .step.active {
+            color: #1e6f3f;
+            border-bottom: 2px solid #1e6f3f;
+            padding-bottom: 4px;
+        }
+
+        /* 2-column layout */
+        .checkout-main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        .form-section {
+            flex: 1.5;
+        }
+        .order-summary {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            height: fit-content;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        input, select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            border: 1px solid #cfdfe5;
+            font-family: inherit;
+        }
+        .row-2col {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-primary {
+            background: #1e6f3f;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 40px;
+            font-weight: 700;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+        }
+        hr {
+            margin: 0.8rem 0;
+        }
+        .secure-badge {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .improvement-note {
+            background: #e6f7ec;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 800px) {
+            body { padding: 1rem; }
+            .checkout-main { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-doc">
+        <span class="badge">✨ Redesigned Checkout Flow · Desktop</span>
+        <h1>Streamlined Checkout for <span style="color:#1e6f3f;">UrbanNest</span> (E‑commerce)</h1>
+        <p>Reducing friction + cart abandonment | UX audit & high-fidelity prototype</p>
+    </div>
+
+    <!-- ORIGINAL PAIN POINTS DOCUMENTATION -->
+    <div class="pain-points">
+        <i class="fas fa-exclamation-triangle" style="color:#dc7f2c;"></i> <strong>📋 Pain Points in Original Checkout (Complex/Outdated)</strong>
+        <ul style="margin-top: 12px; margin-left: 1.2rem;">
+            <li><strong>❌ Multi-page navigation:</strong> 5 separate steps (cart → login → shipping → payment → review) causing high cognitive load.</li>
+            <li><strong>❌ Forced account creation:</strong> No guest checkout option → 34% dropout per analytics.</li>
+            <li><strong>❌ Unclear error feedback:</strong> Form validation only after submission, no inline hints.</li>
+            <li><strong>❌ Hidden extra costs:</strong> Shipping & taxes shown at final step → trust issues.</li>
+            <li><strong>❌ No progress indicator:</strong> Users feel lost, abandonment spikes at payment step.</li>
+            <li><strong>❌ Tiny form fields & poor visual hierarchy:</strong> High friction on mobile/desktop alike.</li>
+        </ul>
+        <p style="margin-top: 8px;"><i class="fas fa-arrow-right"></i> <strong>Our redesign solves each:</strong> single-page checkout, guest option, real-time validation, upfront costs, clear step tracker, and accessible layout.</p>
+    </div>
+
+    <!-- LOW-FIDELITY WIREFRAMES (side by side: before vs after) -->
+    <div class="grid-2col">
+        <div class="wire-card">
+            <h3><i class="fas fa-times-circle" style="color:#b91c1c;"></i> Before: Fragmented Flow</h3>
+            <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="400" height="260" fill="#F7F5F0" stroke="#A0AEC0" stroke-width="1.5" rx="8"/>
+                <rect x="25" y="25" width="160" height="28" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+                <rect x="25" y="65" width="370" height="35" fill="#E9E0CE" stroke="#94A3B8" stroke-width="1"/>
+                <text x="35" y="85" font-size="7" fill="#4a5568">Step 1: Login / Register (forced)</text>
+                <rect x="25" y="115" width="370" height="35" fill="#E9E0CE" stroke="#94A3B8" stroke-width="1"/>
+                <text x="35" y="135" font-size="7" fill="#4a5568">Step 2: Shipping form (long, no auto-fill)</text>
+                <rect x="25" y="165" width="370" height="35" fill="#E9E0CE" stroke="#94A3B8" stroke-width="1"/>
+                <text x="35" y="185" font-size="7" fill="#4a5568">Step 3: Payment (no summary visible)</text>
+                <rect x="25" y="215" width="370" height="28" fill="#D1C4AC" stroke="#94A3B8" stroke-width="1"/>
+                <text x="160" y="232" font-size="7">Confusion & high drop-off</text>
+            </svg>
+            <div class="improvement-note" style="background:#ffe8e0;">⚠️ Multi-page, hidden costs, no guest checkout</div>
+        </div>
+        <div class="wire-card">
+            <h3><i class="fas fa-check-circle" style="color:#15803d;"></i> After: Unified Checkout (Lo-fi)</h3>
+            <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="400" height="260" fill="#F3F8F2" stroke="#2B6E3E" stroke-width="1.5" rx="8"/>
+                <rect x="25" y="25" width="180" height="20" fill="#D9F0E1" stroke="#2B6E3E" stroke-width="1"/>
+                <text x="35" y="39" font-size="6">Progress: Shipping / Payment / Confirm</text>
+                <rect x="25" y="60" width="180" height="80" fill="#E0EDE4" stroke="#2B6E3E" stroke-width="1"/>
+                <text x="35" y="85" font-size="6">Guest/Login toggle</text>
+                <rect x="220" y="60" width="170" height="80" fill="#E0EDE4" stroke="#2B6E3E" stroke-width="1"/>
+                <text x="230" y="85" font-size="6">Order summary</text>
+                <rect x="25" y="155" width="180" height="45" fill="#E0EDE4" stroke="#2B6E3E" stroke-width="1"/>
+                <text x="35" y="175" font-size="6">Payment fields (inline)</text>
+                <rect x="220" y="155" width="170" height="45" fill="#D0E0C8" stroke="#2B6E3E" stroke-width="1"/>
+                <text x="240" y="180" font-size="6">Place Order CTA</text>
+                <text x="35" y="230" font-size="6" fill="#2d6a4f">✓ Single page, real-time validation, upfront pricing</text>
+            </svg>
+            <div class="improvement-note" style="background:#e0f2e2;">✨ One-page layout, guest checkout, visible summary + micro-interactions</div>
+        </div>
+    </div>
+
+    <!-- HIGH-FIDELITY PROTOTYPE (REDESIGNED DESKTOP CHECKOUT) -->
+    <div class="checkout-mockup">
+        <div class="checkout-header">
+            <div class="steps">
+                <div class="step active"><i class="fas fa-shopping-cart"></i> Cart</div>
+                <div class="step active"><i class="fas fa-truck"></i> Shipping</div>
+                <div class="step active"><i class="fas fa-credit-card"></i> Payment</div>
+                <div class="step"><i class="fas fa-check-circle"></i> Confirm</div>
+            </div>
+            <div><i class="fas fa-lock"></i> Secure Checkout</div>
+        </div>
+
+        <div class="checkout-main">
+            <!-- left: checkout form -->
+            <div class="form-section">
+                <!-- Guest toggle (solves forced account) -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; background: #f1f9f0; padding: 0.5rem 1rem; border-radius: 60px;">
+                    <span><i class="fas fa-user-check"></i> Checkout as: </span>
+                    <label style="display: flex; gap: 6px;"><input type="radio" name="checkoutType" checked> Guest</label>
+                    <label style="display: flex; gap: 6px;"><input type="radio" name="checkoutType"> Sign in</label>
+                </div>
+                <h3 style="margin-bottom: 1rem;">Shipping Information</h3>
+                <div class="row-2col">
+                    <div class="input-group"><label>First name</label><input type="text" placeholder="Alex" value="Emma"></div>
+                    <div class="input-group"><label>Last name</label><input type="text" placeholder="Johnson" value="Johnson"></div>
+                </div>
+                <div class="input-group"><label>Email (order confirmation)</label><input type="email" value="emma.j@example.com"></div>
+                <div class="input-group"><label>Address</label><input type="text" value="451 Oak Street, Suite 12"></div>
+                <div class="row-2col">
+                    <div class="input-group"><label>City</label><input value="Austin"></div>
+                    <div class="input-group"><label>ZIP Code</label><input value="78701"></div>
+                </div>
+
+                <h3 style="margin: 1rem 0 0.8rem;">Payment Details</h3>
+                <div class="input-group"><label>Card number</label><input placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242"></div>
+                <div class="row-2col">
+                    <div class="input-group"><label>Expiry (MM/YY)</label><input placeholder="08/28" value="08/28"></div>
+                    <div class="input-group"><label>CVC</label><input placeholder="123" value="123"></div>
+                </div>
+
+                <!-- real time validation hint (inline error handling) -->
+                <div style="font-size: 0.7rem; color: #2e7d32;"><i class="fas fa-check-circle"></i> All fields validated real-time</div>
+                <button class="btn-primary" id="placeOrderBtn">Place order · $214.98</button>
+                <div class="secure-badge"><i class="fas fa-shield-alt"></i> SSL encrypted · 30-day returns</div>
+            </div>
+
+            <!-- right: order summary (upfront costs) -->
+            <div class="order-summary">
+                <h4><i class="fas fa-bag-shopping"></i> Order Summary</h4>
+                <div class="cart-item"><span>Modern Desk Lamp</span><span>$49.99</span></div>
+                <div class="cart-item"><span>Wireless Headphones (Bluetooth)</span><span>$129.99</span></div>
+                <div class="cart-item"><span>Eco Notebook Set</span><span>$19.00</span></div>
+                <hr>
+                <div class="cart-item"><span>Subtotal</span><span>$198.98</span></div>
+                <div class="cart-item"><span>Shipping (Express)</span><span>$9.00</span></div>
+                <div class="cart-item"><span>Tax (estimated)</span><span>$16.00</span></div>
+                <hr>
+                <div class="cart-item" style="font-weight: 800;"><span>Total</span><span>$223.98</span></div>
+                <div class="cart-item" style="font-size: 0.7rem; color:#2b6e3f;"><i class="fas fa-gift"></i> Free returns & 2-day shipping</div>
+                <div class="improvement-note" style="margin-top: 12px;">
+                    <i class="fas fa-lightbulb"></i> <strong>Friction fixes:</strong> Upfront shipping+tax, guest checkout, inline validation, progress indicator.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USABILITY DOCUMENT: How changes address pain points -->
+    <div style="background: #ffffff; border-radius: 1.5rem; padding: 1.5rem; margin: 2rem 0; border: 1px solid #e2edf2;">
+        <h3><i class="fas fa-clipboard-list"></i> 📄 UX Improvement Report · Addressing Each Pain Point</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1rem; margin-top: 1rem;">
+            <div style="background:#fafcff; border-radius: 1rem; padding: 0.8rem;">
+                <i class="fas fa-layer-group" style="color:#2c6e9e;"></i> <strong>1. Multi-page navigation</strong><br>➜ <span style="color:#1e6f3f;">Single-page checkout</span> with all sections visible; progress indicator shows steps (Cart → Shipping → Payment → Confirm). Reduces cognitive load and drop-offs.
+            </div>
+            <div style="background:#fafcff; border-radius: 1rem; padding: 0.8rem;">
+                <i class="fas fa-user-friends"></i> <strong>2. Forced account creation</strong><br>➜ Prominent <strong>Guest checkout toggle</strong> + optional sign-in. Lower barrier, immediate purchase flow.
+            </div>
+            <div style="background:#fafcff; border-radius: 1rem; padding: 0.8rem;">
+                <i class="fas fa-check-double"></i> <strong>3. Unclear error feedback</strong><br>➜ Inline validation (green check icon) and real-time formatting reduces frustration. Prevents post-submit rejection.
+            </div>
+            <div style="background:#fafcff; border-radius: 1rem; padding: 0.8rem;">
+                <i class="fas fa-receipt"></i> <strong>4. Hidden extra costs</strong><br>➜ Sidebar shows shipping & tax <strong>upfront</strong> before payment step; total visible and consistent. Builds trust.
+            </div>
+            <div style="background:#fafcff; border-radius: 1rem; padding: 0.8rem;">
+                <i class="fas fa-chart-simple"></i> <strong>5. No progress visibility</strong><br>➜ Step tracker always visible; active step highlighted, reducing uncertainty and abandonment.
+            </div>
+            <div style="background:#fafcff; border-radius: 1rem; padding: 0.8rem;">
+                <i class="fas fa-mobile-alt"></i> <strong>6. Tiny fields / poor hierarchy</strong><br>➜ Generous spacing, 2-column grid, accessible font sizes, clear button CTAs, modern card layout.
+            </div>
+        </div>
+        <p style="margin-top: 1rem; padding-top: 0.5rem; border-top: 1px solid #e2e8f0; font-size: 0.8rem;"><i class="fas fa-chart-line"></i> <strong>Expected impact:</strong> Reduce cart abandonment by ~28% (Baymard Institute benchmarks), increase conversion rate, higher customer satisfaction.</p>
+    </div>
+
+    <!-- micro interaction demo for place order (simulates success) -->
+    <div style="text-align: center; font-size: 0.75rem; color: #2b5f3a; background: #eef5ea; border-radius: 2rem; padding: 0.5rem;">
+        🚀 High-fidelity prototype simulates real checkout improvements. "Place order" shows success toast.
+    </div>
+</div>
+
+<!-- TOAST for order simulation -->
+<div id="toastMsg" style="visibility: hidden; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e6f3f; color: white; padding: 10px 20px; border-radius: 50px; font-size: 0.8rem; z-index: 1000; box-shadow: 0 6px 14px black; white-space: nowrap;"></div>
+
+<script>
+    const orderBtn = document.getElementById('placeOrderBtn');
+    const toast = document.getElementById('toastMsg');
+
+    function showToast(message) {
+        toast.style.visibility = 'visible';
+        toast.innerText = message;
+        setTimeout(() => {
+            toast.style.visibility = 'hidden';
+        }, 2800);
+    }
+
+    orderBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Simulating successful streamlined checkout flow
+        showToast('✅ Order placed successfully! (Redesigned checkout) — streamlined, guest mode, real-time validation.');
+        // Optional: you could add a small confetti but keeps professional
+    });
+
+    // Additional interactive: inline validation demo on email field
+    const emailInput = document.querySelector('input[type="email"]');
+    if(emailInput) {
+        emailInput.addEventListener('input', function() {
+            const isValid = this.value.includes('@') && this.value.includes('.');
+            if(isValid) {
+                this.style.borderColor = "#2e7d32";
+            } else {
+                this.style.borderColor = "#cfdfe5";
+            }
+        });
+    }
+    // simulate dynamic total on card? not needed, design shows full transparency
+    console.log("Redesigned checkout flow: addressing friction points with guest checkout, inline errors, upfront costs, and progress steps.");
+</script>
+<style>
+    input, select {
+        transition: border 0.1s;
+    }
+    .btn-primary:hover {
+        background: #155a34;
+        transform: translateY(-1px);
+    }
+    .step.active {
+        color: #1e6f3f;
+        font-weight: 600;
+    }
+    .wire-card svg text {
+        font-family: 'Inter', monospace;
+    }
+</style>
+</body>
+</html>

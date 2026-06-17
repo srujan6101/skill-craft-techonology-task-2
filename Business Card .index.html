@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NexaGrid Solutions | Premium Business Card Design</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            padding: 2rem;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        /* Main Container */
+        .showcase {
+            max-width: 1300px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .badge-info {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            color: white;
+            font-size: 0.8rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* STANDARD BUSINESS CARD SIZE: 3.5in x 2in (approx 350px x 200px for web) */
+        /* Standard size commonly 90mm x 50mm = 340px x 189px, we'll use 360px x 200px for perfect ratio print-ready */
+        .business-card {
+            width: 360px;
+            height: 200px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.2s;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+        }
+
+        .business-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 48px -16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Card Container Grid */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Front Card Design (Modern Tech) */
+        .card-front {
+            background: linear-gradient(135deg, #0B1120 0%, #111827 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-front::before {
+            content: "";
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(59,130,246,0.2), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .card-front .card-content {
+            padding: 1.2rem 1.4rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: #3b82f6;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 12px rgba(59,130,246,0.4);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(125deg, #fff, #b9d5ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 0.55rem;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        .person-details {
+            margin-top: 0.2rem;
+        }
+
+        .person-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .person-title {
+            font-size: 0.65rem;
+            background: #1e293b;
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            color: #94a3f8;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 0.8rem;
+            font-size: 0.62rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e6;
+        }
+
+        .contact-item i {
+            width: 16px;
+            font-size: 0.7rem;
+            color: #3b82f6;
+        }
+
+        /* Back Card Design (minimal / elegant) */
+        .card-back {
+            background: #fefefe;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+
+        .card-back .card-content {
+            padding: 1.2rem 1.4rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .company-motto {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #3b82f6;
+            margin-bottom: 0.4rem;
+        }
+
+        .address {
+            font-size: 0.65rem;
+            color: #334155;
+            margin: 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin: 0.8rem 0;
+        }
+
+        .social-icons a {
+            color: #1e293b;
+            font-size: 1rem;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: #3b82f6;
+        }
+
+        .qr-placeholder {
+            margin-top: 0.3rem;
+            width: 48px;
+            height: 48px;
+            background: #0f172a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* additional card style: second variant (SaaS / Cloud) */
+        .card-variant {
+            background: linear-gradient(145deg, #0f1722, #030712);
+            border: 1px solid #2d3a5e;
+        }
+
+        .card-variant .logo-icon {
+            background: #8b5cf6;
+        }
+
+        .accent-border {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec489a);
+        }
+
+        /* Print style (ensures correct dimensions when printing) */
+        @media print {
+            body {
+                background: white;
+                padding: 0.5in;
+                display: block;
+            }
+            .business-card {
+                box-shadow: none;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin: 0.2in auto;
+                border: 1px solid #ccc;
+            }
+            .badge-info, .card-grid {
+                display: block;
+            }
+            .business-card:hover {
+                transform: none;
+            }
+            .showcase {
+                max-width: 100%;
+            }
+        }
+
+        /* additional description */
+        .dimension-note {
+            background: #1e293b;
+            color: #cbd5e6;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #cbd5e670;
+        }
+        .btn-download {
+            background: #0f172a;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: monospace;
+        }
+        .btn-download:hover {
+            background: #1e2b4f;
+        }
+    </style>
+</head>
+<body>
+<div class="showcase">
+    <div class="badge-info">
+        <i class="fas fa-id-card"></i> STANDARD BUSINESS CARD SIZE · 90mm x 50mm (360px x 200px)
+    </div>
+
+    <div class="card-grid">
+        <!-- CARD 1: NEXAGRID SOLUTIONS - FRONT (Modern Tech / IT Infrastructure) -->
+        <div class="business-card card-front">
+            <div class="card-content">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div>
+                        <div class="brand-name">NEXAGRID</div>
+                        <div class="brand-sub">SOLUTIONS</div>
+                    </div>
+                </div>
+                <div class="person-details">
+                    <div class="person-name">Elena V. Cortez</div>
+                    <div class="person-title">Chief Technology Officer</div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item"><i class="fas fa-phone-alt"></i> +1 (415) 867-5309</div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i> elena.c@nexagrid.io</div>
+                    <div class="contact-item"><i class="fas fa-globe"></i> www.nexagrid.com</div>
+                </div>
+            </div>
+            <div class="accent-border"></div>
+        </div>
+
+        <!-- CARD 1 BACK: Elegant back side with details -->
+        <div class="business-card card-back">
+            <div class="card-content">
+                <div class="company-motto">⚡ Edge-to-Cloud Intelligence</div>
+                <div class="address">
+                    <i class="fas fa-map-pin" style="font-size: 0.6rem; margin-right: 4px;"></i> 2100 Innovation Way, Suite 400<br>San Francisco, CA 94103
+                </div>
+                <div class="flex-between">
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <div class="qr-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                </div>
+                <div style="font-size: 0.55rem; color:#475569; margin-top: 8px;">
+                    <i class="far fa-clock"></i> 24/7 Infrastructure Support
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Business Card Variant (different role - Sales Director) - showing versatility -->
+    <div style="margin-top: 2rem;">
+        <div class="card-grid">
+            <!-- CARD 2: Front (different design / variant) -->
+            <div class="business-card card-front card-variant">
+                <div class="card-content">
+                    <div class="logo-area">
+                        <div class="logo-icon" style="background: #8b5cf6;">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                        </div>
+                        <div>
+                            <div class="brand-name">NEXAGRID</div>
+                            <div class="brand-sub">SOLUTIONS</div>
+                        </div>
+                    </div>
+                    <div class="person-details">
+                        <div class="person-name">Marcus Chen</div>
+                        <div class="person-title">Director of Strategic Partnerships</div>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item"><i class="fas fa-mobile-alt"></i> +1 (628) 222-4190</div>
+                        <div class="contact-item"><i class="fas fa-envelope"></i> m.chen@nexagrid.com</div>
+                        <div class="contact-item"><i class="fas fa-calendar"></i> Calendly /nexagrid</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: BACK (sleek) -->
+            <div class="business-card card-back" style="background: #fafcff;">
+                <div class="card-content">
+                    <div class="company-motto"><i class="fas fa-chart-line"></i> Scalable · Secure · Future-Ready</div>
+                    <div class="address">
+                        🌍 Global HQ: San Francisco |  London |  Singapore<br>
+                        <span style="font-size: 0.6rem;">NexaGrid provides hybrid cloud infrastructure & AIOps.</span>
+                    </div>
+                    <div class="flex-between" style="margin-top: 6px;">
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-discord"></i></a>
+                        </div>
+                        <div style="font-size: 0.6rem; background:#eef2ff; padding: 4px 12px; border-radius: 20px;">
+                            <i class="fas fa-certificate"></i> ISO 27001
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- extra note: Print ready instructions & download simulation -->
+    <div class="dimension-note">
+        <i class="fas fa-ruler-combined"></i> Standard size: 3.5" × 2" (approx 89mm × 51mm) — Print ready & pixel-perfect
+        <i class="fas fa-print" style="margin-left: 12px;"></i>
+    </div>
+    <button class="btn-download" id="printCardsBtn">
+        <i class="fas fa-print"></i> Print / Save as PDF (Business Cards)
+    </button>
+    <div style="margin-top: 1.2rem; font-size: 0.7rem; color: #2d3e5f; max-width: 600px; text-align: center;">
+        <i class="fas fa-palette"></i> Design concept for NexaGrid Solutions — IT Infrastructure & Cloud Consulting. Premium double-sided card with modern layout, vibrant gradients, and brand identity.
+    </div>
+</div>
+
+<script>
+    // Print functionality: allows printing exactly the business cards for physical use
+    const printBtn = document.getElementById('printCardsBtn');
+    if (printBtn) {
+        printBtn.addEventListener('click', () => {
+            // Collect all card elements for printing purpose, but we can create a print-friendly version
+            // or simply trigger window.print, but we need to ensure dimensions hold.
+            // We'll add a print media style already defined, just trigger print
+            window.print();
+        });
+    }
+
+    // Optional: micro interaction for copying contact details (brand enhancement)
+    const cards = document.querySelectorAll('.business-card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            // subtle ripple effect (optional)
+            let ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.backgroundColor = 'rgba(255,255,255,0.3)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'rippleAnim 0.5s linear';
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.width = '30px';
+            ripple.style.height = '30px';
+            card.style.position = 'relative';
+            card.style.overflow = 'hidden';
+            card.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 500);
+        });
+    });
+
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes rippleAnim {
+            to {
+                transform: scale(8);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // optionally add a tooltip for dimension info
+    console.log("Business cards designed with standard dimensions — ready for print & digital showcase");
+</script>
+
+<!-- Additional Explanation: perfect for any business, fully responsive for web, print-compatible -->
+<!-- Also includes two unique card styles with realistic contact info and technology theme -->
+</body>
+</html>

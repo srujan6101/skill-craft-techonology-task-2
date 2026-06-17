@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SkillCraft Technology | Caesar Cipher - Encrypt & Decrypt Text</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #e2e8f0, #94a3b8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        /* main card */
+        .cipher-card {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* input groups */
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: #cbd5e1;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 1rem;
+            background: #0f172a;
+            border: 1.5px solid #334155;
+            border-radius: 1.2rem;
+            color: #e2e8f0;
+            font-family: 'Inter', monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: all 0.2s;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        /* shift control */
+        .shift-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .shift-slider {
+            flex: 1;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            padding: 0;
+            background: #334155;
+            accent-color: #38bdf8;
+        }
+
+        .shift-value {
+            background: #0f172a;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            min-width: 80px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        /* buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.9rem 1.5rem;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #475569;
+            color: #cbd5e1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        /* result boxes */
+        .result-box {
+            background: #0f172a;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .result-text {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            color: #e2e8f0;
+        }
+
+        .info-text {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+            .cipher-card {
+                padding: 1.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #475569;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #38bdf8;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="badge">
+            <i class="fas fa-lock"></i> SkillCraft Technology · Cryptography Tool
+        </div>
+        <h1>Caesar Cipher Studio</h1>
+        <div class="sub">Encrypt and decrypt text using the classic shift cipher algorithm</div>
+    </div>
+
+    <div class="cipher-card">
+        <div class="grid-2col">
+            <!-- Left Column: Input -->
+            <div>
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Message</label>
+                    <textarea id="messageInput" rows="4" placeholder="Enter your secret message here...&#10;Example: Hello World!"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-arrows-alt-h"></i> Shift Value (0-25)</label>
+                    <div class="shift-control">
+                        <div class="shift-slider">
+                            <input type="range" id="shiftSlider" min="0" max="25" value="3">
+                        </div>
+                        <div class="shift-value" id="shiftValue">3</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="encryptBtn"><i class="fas fa-lock"></i> Encrypt</button>
+                    <button class="btn btn-secondary" id="decryptBtn"><i class="fas fa-unlock-alt"></i> Decrypt</button>
+                    <button class="btn btn-outline" id="swapBtn"><i class="fas fa-exchange-alt"></i> Swap</button>
+                </div>
+
+                <div class="info-text">
+                    <i class="fas fa-info-circle"></i> Caesar cipher shifts each letter by the specified amount. Only A-Z, a-z affected. Preserves case, numbers, and symbols.
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div>
+                <div class="input-group">
+                    <label><i class="fas fa-code"></i> Result <button class="copy-btn" id="copyResultBtn"><i class="fas fa-copy"></i> Copy</button></label>
+                    <div class="result-box">
+                        <div class="result-text" id="resultDisplay">—</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-history"></i> History <button class="copy-btn" id="clearHistoryBtn" style="color:#ef4444;"><i class="fas fa-trash"></i> Clear</button></label>
+                    <div class="result-box" style="max-height: 180px; overflow-y: auto;">
+                        <div id="historyList" style="font-size:0.8rem;">
+                            <div style="color:#64748b; text-align:center;">No history yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Examples Section -->
+    <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;">
+        <button class="btn-outline example-btn" data-text="Hello World!" data-shift="3" style="padding:0.5rem 1rem; font-size:0.75rem;">📝 Example: "Hello World!" (shift 3)</button>
+        <button class="btn-outline example-btn" data-text="The quick brown fox jumps over 13 lazy dogs." data-shift="13" style="padding:0.5rem 1rem; font-size:0.75rem;">🦊 ROT13 Demo</button>
+        <button class="btn-outline example-btn" data-text="Attack at dawn!" data-shift="5" style="padding:0.5rem 1rem; font-size:0.75rem;">⚔️ Military Style</button>
+    </div>
+
+    <footer>
+        <i class="fas fa-shield-alt"></i> Classic Caesar Cipher | Supports uppercase/lowercase | Shift range 0-25
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // CAESAR CIPHER IMPLEMENTATION
+    // Encrypts/Decrypts text with given shift value (0-25)
+    // Preserves case, non-letters unchanged
+    // --------------------------------------------------------------
+
+    // Core Caesar Cipher function
+    function caesarCipher(text, shift) {
+        // Normalize shift to 0-25 range
+        shift = ((shift % 26) + 26) % 26;
+        
+        let result = '';
+        for (let i = 0; i < text.length; i++) {
+            const char = text[i];
+            const code = text.charCodeAt(i);
+            
+            // Uppercase A-Z (65-90)
+            if (code >= 65 && code <= 90) {
+                let shifted = ((code - 65 + shift) % 26) + 65;
+                result += String.fromCharCode(shifted);
+            }
+            // Lowercase a-z (97-122)
+            else if (code >= 97 && code <= 122) {
+                let shifted = ((code - 97 + shift) % 26) + 97;
+                result += String.fromCharCode(shifted);
+            }
+            // Non-alphabetic characters remain unchanged
+            else {
+                result += char;
+            }
+        }
+        return result;
+    }
+
+    // For decryption, just shift by -value (or 26 - shift)
+    function decryptCaesar(text, shift) {
+        return caesarCipher(text, -shift);
+    }
+
+    // DOM Elements
+    const messageInput = document.getElementById('messageInput');
+    const shiftSlider = document.getElementById('shiftSlider');
+    const shiftValue = document.getElementById('shiftValue');
+    const encryptBtn = document.getElementById('encryptBtn');
+    const decryptBtn = document.getElementById('decryptBtn');
+    const swapBtn = document.getElementById('swapBtn');
+    const resultDisplay = document.getElementById('resultDisplay');
+    const copyResultBtn = document.getElementById('copyResultBtn');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const historyList = document.getElementById('historyList');
+
+    // History storage
+    let history = [];
+
+    function updateShiftDisplay() {
+        const val = parseInt(shiftSlider.value);
+        shiftValue.textContent = val;
+    }
+
+    function addToHistory(original, result, shift, mode) {
+        const timestamp = new Date().toLocaleTimeString();
+        const historyItem = {
+            id: Date.now(),
+            original: original.substring(0, 50) + (original.length > 50 ? '...' : ''),
+            result: result.substring(0, 60) + (result.length > 60 ? '...' : ''),
+            shift: shift,
+            mode: mode,
+            time: timestamp
+        };
+        history.unshift(historyItem);
+        if (history.length > 10) history.pop();
+        renderHistory();
+    }
+
+    function renderHistory() {
+        if (history.length === 0) {
+            historyList.innerHTML = '<div style="color:#64748b; text-align:center;">No history yet</div>';
+            return;
+        }
+        let html = '';
+        history.forEach(item => {
+            html += `
+                <div style="padding: 0.6rem; border-bottom: 1px solid #334155; cursor: pointer;" class="history-item" data-original="${escapeHtml(item.original)}" data-result="${escapeHtml(item.result)}" data-shift="${item.shift}" data-mode="${item.mode}">
+                    <div style="display: flex; justify-content: space-between; font-size:0.7rem; color:#94a3b8;">
+                        <span><i class="fas ${item.mode === 'encrypt' ? 'fa-lock' : 'fa-unlock'}"></i> ${item.mode === 'encrypt' ? 'Encrypted' : 'Decrypted'}</span>
+                        <span>shift ${item.shift} · ${item.time}</span>
+                    </div>
+                    <div style="font-size:0.75rem; margin-top: 0.2rem; color:#cbd5e1;">${escapeHtml(item.original)} → ${escapeHtml(item.result)}</div>
+                </div>
+            `;
+        });
+        historyList.innerHTML = html;
+        
+        // Add click to restore from history
+        document.querySelectorAll('.history-item').forEach(el => {
+            el.addEventListener('click', () => {
+                const original = el.getAttribute('data-original');
+                const result = el.getAttribute('data-result');
+                const shift = parseInt(el.getAttribute('data-shift'));
+                const mode = el.getAttribute('data-mode');
+                messageInput.value = original;
+                shiftSlider.value = shift;
+                updateShiftDisplay();
+                if (mode === 'encrypt') {
+                    resultDisplay.innerHTML = escapeHtml(result);
+                } else {
+                    resultDisplay.innerHTML = escapeHtml(result);
+                }
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function performEncrypt() {
+        const message = messageInput.value;
+        if (message.trim() === '') {
+            resultDisplay.innerHTML = '<span style="color:#f87171;">⚠️ Please enter a message</span>';
+            return;
+        }
+        const shift = parseInt(shiftSlider.value);
+        const encrypted = caesarCipher(message, shift);
+        resultDisplay.innerHTML = escapeHtml(encrypted);
+        addToHistory(message, encrypted, shift, 'encrypt');
+    }
+
+    function performDecrypt() {
+        const message = messageInput.value;
+        if (message.trim() === '') {
+            resultDisplay.innerHTML = '<span style="color:#f87171;">⚠️ Please enter a message</span>';
+            return;
+        }
+        const shift = parseInt(shiftSlider.value);
+        const decrypted = decryptCaesar(message, shift);
+        resultDisplay.innerHTML = escapeHtml(decrypted);
+        addToHistory(message, decrypted, shift, 'decrypt');
+    }
+
+    function swapContent() {
+        const currentResult = resultDisplay.innerText;
+        const currentMessage = messageInput.value;
+        if (currentResult && currentResult !== '—' && currentResult !== '' && !currentResult.includes('⚠️')) {
+            // swap result into message input
+            messageInput.value = currentResult;
+            resultDisplay.innerHTML = '—';
+        } else if (currentMessage) {
+            // if result is empty but message exists, just copy message to result as encrypt with same shift?
+            resultDisplay.innerHTML = escapeHtml(caesarCipher(currentMessage, parseInt(shiftSlider.value)));
+        }
+    }
+
+    // Copy result to clipboard
+    copyResultBtn.addEventListener('click', async () => {
+        const text = resultDisplay.innerText;
+        if (text && text !== '—' && !text.includes('⚠️')) {
+            try {
+                await navigator.clipboard.writeText(text);
+                const originalText = copyResultBtn.innerHTML;
+                copyResultBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => { copyResultBtn.innerHTML = originalText; }, 1500);
+            } catch (err) {
+                alert('Could not copy');
+            }
+        } else {
+            alert('Nothing to copy');
+        }
+    });
+
+    clearHistoryBtn.addEventListener('click', () => {
+        history = [];
+        renderHistory();
+    });
+
+    // Live update when shift slider changes (optional preview)
+    shiftSlider.addEventListener('input', () => {
+        updateShiftDisplay();
+        // Optionally live preview? But better to keep manual
+    });
+
+    // Example buttons
+    document.querySelectorAll('.example-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const text = btn.getAttribute('data-text');
+            const shift = parseInt(btn.getAttribute('data-shift'));
+            messageInput.value = text;
+            shiftSlider.value = shift;
+            updateShiftDisplay();
+            performEncrypt();
+        });
+    });
+
+    // Event listeners
+    encryptBtn.addEventListener('click', performEncrypt);
+    decryptBtn.addEventListener('click', performDecrypt);
+    swapBtn.addEventListener('click', swapContent);
+
+    // Enter key shortcut in message area (encrypt)
+    messageInput.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            performEncrypt();
+        }
+    });
+
+    // Initial demo: set a default example
+    messageInput.value = 'Hello World!';
+    shiftSlider.value = 3;
+    updateShiftDisplay();
+    performEncrypt();
+
+    // Tooltip for shift explanation
+    const shiftHelp = document.createElement('div');
+    shiftHelp.style.fontSize = '0.65rem';
+    shiftHelp.style.color = '#64748b';
+    shiftHelp.style.marginTop = '0.3rem';
+    shiftHelp.innerHTML = '<i class="fas fa-lightbulb"></i> Shift 3 → A→D, B→E (classic Caesar). Negative shift for decryption.';
+    document.querySelector('.shift-control').after(shiftHelp);
+</script>
+</body>
+</html>

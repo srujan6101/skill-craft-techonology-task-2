@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Keystroke Recorder | Educational Simulation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* prevent accidental text selection on UI, but input works fine */
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Fira Code', 'Cascadia Code', monospace, system-ui;
+            padding: 1.5rem;
+        }
+
+        /* Main terminal/card container */
+        .keylogger-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(72, 187, 255, 0.25);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header with blinking indicator */
+        .header {
+            background: #0e1428;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid #2a3a6e;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .title-section h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #e0f2fe, #7aa9ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .title-section p {
+            font-size: 0.75rem;
+            color: #7f8fa4;
+            margin-top: 0.25rem;
+            font-family: monospace;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0a0f1c;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #2c3f66;
+        }
+
+        .record-led {
+            width: 12px;
+            height: 12px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulseGreen 1.4s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { opacity: 0.4; transform: scale(0.9);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        .badge-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #b9e2ff;
+            letter-spacing: 0.5px;
+        }
+
+        .session-info {
+            font-size: 0.7rem;
+            background: #00000040;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            color: #8eadd5;
+        }
+
+        /* two column layout */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 1.8rem 2rem 2rem 2rem;
+        }
+
+        .live-panel {
+            flex: 1.2;
+            min-width: 260px;
+            background: #0b1022cc;
+            border-radius: 1.8rem;
+            border: 1px solid #253459;
+            backdrop-filter: blur(4px);
+            padding: 1.2rem;
+        }
+
+        .log-panel {
+            flex: 2;
+            min-width: 320px;
+            background: #0b1022cc;
+            border-radius: 1.8rem;
+            border: 1px solid #253459;
+            display: flex;
+            flex-direction: column;
+            padding: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #5f7fbf;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-area {
+            background: #010514;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            min-height: 240px;
+            border: 1px solid #1e2b48;
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            color: #cae9ff;
+            line-height: 1.5;
+            word-break: break-all;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            max-height: 280px;
+        }
+
+        .live-area:focus-visible {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .placeholder-text {
+            color: #3c4f70;
+            font-style: italic;
+        }
+
+        .log-viewer {
+            background: #010514;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            height: 280px;
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: #b4d0ff;
+            border: 1px solid #1e2b48;
+        }
+
+        .log-line {
+            border-bottom: 1px solid #16213b;
+            padding: 5px 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .log-line:last-child {
+            border: none;
+        }
+
+        .timestamp {
+            color: #6f9eff;
+            background: #0f162e;
+            padding: 1px 6px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            margin-right: 10px;
+        }
+
+        .key-badge {
+            background: #1e2a4a;
+            border-radius: 8px;
+            padding: 0 6px;
+            color: #ffdf9c;
+            font-weight: 500;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: #111a2e;
+            border: 1px solid #2d4270;
+            padding: 0.55rem 1.3rem;
+            border-radius: 40px;
+            font-family: monospace;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #cae3ff;
+            cursor: pointer;
+            transition: all 0.2s;
+            backdrop-filter: blur(2px);
+        }
+
+        .btn-primary {
+            background: #1f3a6b;
+            border-color: #3b82f6;
+            color: white;
+            box-shadow: 0 2px 6px rgba(59,130,246,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #2b4a8a;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: #3c1f2a;
+            border-color: #b91c1c;
+            color: #ffb3b3;
+        }
+
+        .btn-warning:hover {
+            background: #631d2c;
+            border-color: #ef4444;
+        }
+
+        .btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .file-stats {
+            font-size: 0.7rem;
+            background: #00000055;
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            color: #86a9e0;
+        }
+
+        footer {
+            background: #0a0f1c;
+            padding: 0.8rem 2rem;
+            font-size: 0.7rem;
+            color: #4e6188;
+            text-align: center;
+            border-top: 1px solid #1e2a44;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0f1a;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2f4370;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="keylogger-container">
+    <div class="header">
+        <div class="title-section">
+            <h1>⌨️ LOGiX · Keystroke Recorder</h1>
+            <p>educational simulation · logs every key & saves to file (client-side)</p>
+        </div>
+        <div class="status-badge">
+            <div class="record-led"></div>
+            <span class="badge-text">● ACTIVE RECORDING</span>
+            <div class="session-info" id="sessionTime">session started</div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- left panel: live capture zone & focus required -->
+        <div class="live-panel">
+            <div class="section-title">
+                <span>📡 LIVE KEY FEED</span>
+                <span style="font-size: 10px;">(click & type anywhere)</span>
+            </div>
+            <div class="live-area" id="liveDisplay" contenteditable="true" aria-label="Live keystroke display area">
+                <span class="placeholder-text">⚡ Start typing... keys will appear here</span>
+            </div>
+            <div class="action-bar" style="margin-top: 1rem;">
+                <button class="btn" id="clearLiveBtn">🗑️ Clear live feed</button>
+                <span class="file-stats" id="keyCountDisplay">keys logged: 0</span>
+            </div>
+            <div style="font-size: 0.7rem; margin-top: 0.8rem; color:#4f6b9a; text-align:center">
+                🧪 Special keys: [Enter], [Space], [Backspace], [Tab], [Esc], [Arrows] shown as tags.
+            </div>
+        </div>
+
+        <!-- right panel: persistent log & file export -->
+        <div class="log-panel">
+            <div class="section-title">
+                <span>📄 KEYSTROKE ARCHIVE (session log)</span>
+                <span style="font-size: 0.7rem;">⬇️ auto-saved to file</span>
+            </div>
+            <div class="log-viewer" id="logContainer">
+                <div class="log-line" style="color:#6e8bb8;">✨ Ready — start typing to capture keystrokes</div>
+            </div>
+            <div class="action-bar">
+                <button class="btn" id="exportBtn">💾 SAVE LOG TO FILE (.txt)</button>
+                <button class="btn btn-warning" id="clearLogBtn">🗑️ Clear Archive</button>
+                <button class="btn" id="copyLogBtn">📋 Copy Log</button>
+            </div>
+            <div style="margin-top: 8px; font-size:0.7rem; color:#5271a0; display: flex; gap: 15px;">
+                <span>✅ Auto-download every 30 keystrokes</span>
+                <span>🔒 Local storage: logs kept until clear</span>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <span>⚠️ ETHICAL WARNING: Use only on your own devices with consent. Educational demonstration.</span>
+        <span>📁 log_keystrokes_*.txt will be generated</span>
+    </footer>
+</div>
+
+<script>
+    // -------------------- KEYLOGGER CORE --------------------
+    // This program captures keydown events globally (document) and logs them.
+    // Each keystroke is appended to: 
+    //    - live preview area (contenteditable mirror)
+    //    - internal structured logs array with timestamp, key representation.
+    // It automatically saves the logs to a downloadable .txt file in two cases:
+    //    - Every 30 keystrokes (auto-save)
+    //    - Manual save via button
+    // Also supports clearing logs, copying, and persistence across page reloads? 
+    // For simplicity, logs stored in JS array, not localStorage by design, but optional 
+    // file download gives permanent record. We'll also maintain a total keystroke counter.
+
+    // ----- GLOBAL STATE -----
+    let keyLogs = [];           // array of objects { timestamp, keyRaw, keyDisplay }
+    let totalKeystrokeCount = 0;
+    let autoSaveCounter = 0;    // counts keystrokes since last auto-save
+    const AUTO_SAVE_THRESHOLD = 30;
+
+    // DOM elements
+    const liveDisplayDiv = document.getElementById('liveDisplay');
+    const logContainer = document.getElementById('logContainer');
+    const keyCountSpan = document.getElementById('keyCountDisplay');
+    const exportBtn = document.getElementById('exportBtn');
+    const clearLogBtn = document.getElementById('clearLogBtn');
+    const clearLiveBtn = document.getElementById('clearLiveBtn');
+    const copyLogBtn = document.getElementById('copyLogBtn');
+    const sessionTimeSpan = document.getElementById('sessionTime');
+
+    // Helper: format timestamp HH:MM:SS.ms
+    function getFormattedTimestamp() {
+        const now = new Date();
+        return now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute:'2-digit', second:'2-digit' }) + 
+               '.' + String(now.getMilliseconds()).padStart(3,'0');
+    }
+
+    // Helper: convert KeyboardEvent to readable string (supports special keys)
+    function getKeyDisplay(event) {
+        const key = event.key;
+        if (key === ' ') return '[Space]';
+        if (key === 'Enter') return '[Enter]↵';
+        if (key === 'Backspace') return '[Backspace]⌫';
+        if (key === 'Tab') return '[Tab]⇥';
+        if (key === 'Escape') return '[Esc]';
+        if (key === 'Delete') return '[Delete]';
+        if (key === 'ArrowUp') return '[↑]';
+        if (key === 'ArrowDown') return '[↓]';
+        if (key === 'ArrowLeft') return '[←]';
+        if (key === 'ArrowRight') return '[→]';
+        if (key === 'Shift') return '[Shift]';
+        if (key === 'Control') return '[Ctrl]';
+        if (key === 'Alt') return '[Alt]';
+        if (key === 'Meta') return '[Win]';
+        if (key === 'CapsLock') return '[CapsLock]';
+        if (key.startsWith('F') && key.length <= 3 && !isNaN(key.substring(1))) return `[${key}]`;
+        // normal printable characters (length 1)
+        if (key.length === 1) return key;
+        // other uncommon keys: show as [keyname]
+        return `[${key}]`;
+    }
+
+    // Update the live preview field (mirror keystrokes in a readable way, but without duplication)
+    // We'll maintain a separate live buffer string that we append / manage.
+    let liveBuffer = "";   // raw live preview text (without special formatting? we'll include markers)
+    
+    function appendToLiveDisplay(keyDisplay, rawKey) {
+        // for backspace we need to handle deletion in live preview (optional advanced)
+        // But for simplicity we just append representation. However backspace in contenteditable might conflict.
+        // But this is a DEMO keylogger: we don't manipulate actual text editing, we just record.
+        // Live display shows sequence of captured keys exactly as they are recorded.
+        // If backspace pressed, we can optionally mimic deletion, but to avoid confusion we just display [Backspace].
+        // So live preview shows each key as token.
+        let token = keyDisplay;
+        if (rawKey === 'Backspace') token = '⌫[Back]';
+        if (rawKey === 'Enter') token = '⏎\n';
+        
+        // Update liveBuffer:
+        if (rawKey === 'Enter') {
+            liveBuffer += token + '\n';
+        } else {
+            liveBuffer += token;
+        }
+        // Limit live buffer length (avoid huge memory, but keep ~2000 chars)
+        if (liveBuffer.length > 3500) {
+            liveBuffer = liveBuffer.substring(liveBuffer.length - 2500);
+        }
+        // Update live contenteditable div
+        liveDisplayDiv.innerText = liveBuffer;
+        // If live area is empty, show placeholder? no, but scroll to bottom
+        if (liveDisplayDiv.innerText === "") liveDisplayDiv.innerHTML = '<span class="placeholder-text">⚡ typing...</span>';
+        liveDisplayDiv.scrollTop = liveDisplayDiv.scrollHeight;
+    }
+    
+    // Add a keystroke entry to archive and update log viewer, also update total count
+    function addKeystrokeToLog(keyRaw, keyDisplayFormatted) {
+        const timestamp = getFormattedTimestamp();
+        const logEntry = {
+            timestamp: timestamp,
+            keyRaw: keyRaw,
+            keyDisplay: keyDisplayFormatted
+        };
+        keyLogs.push(logEntry);
+        totalKeystrokeCount++;
+        autoSaveCounter++;
+        
+        // update UI counter
+        keyCountSpan.innerText = `keys logged: ${totalKeystrokeCount}`;
+        
+        // Render the log container (efficient incremental update)
+        renderLogViewer();
+        
+        // Auto-save if threshold reached
+        if (autoSaveCounter >= AUTO_SAVE_THRESHOLD) {
+            autoSaveCounter = 0;
+            saveLogsToFileAuto();   // automatic download without bothering user
+        }
+        
+        // Scroll log viewer to bottom
+        const logViewDiv = document.getElementById('logContainer');
+        if (logViewDiv) logViewDiv.scrollTop = logViewDiv.scrollHeight;
+    }
+    
+    // Render all logs into logContainer div
+    function renderLogViewer() {
+        if (!logContainer) return;
+        if (keyLogs.length === 0) {
+            logContainer.innerHTML = `<div class="log-line" style="color:#6e8bb8;">✨ No keystrokes yet — start typing in the live area or anywhere on page</div>`;
+            return;
+        }
+        let html = '';
+        for (let i = 0; i < keyLogs.length; i++) {
+            const entry = keyLogs[i];
+            html += `<div class="log-line">
+                        <span class="timestamp">[${entry.timestamp}]</span>
+                        <span class="key-badge">${escapeHtml(entry.keyDisplay)}</span>
+                        <span style="color:#90b0e0; font-size:0.7rem;">  (${escapeHtml(entry.keyRaw)})</span>
+                     </div>`;
+        }
+        logContainer.innerHTML = html;
+    }
+    
+    // simple escape for XSS safety
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+    
+    // ========== FILE SAVING LOGIC ==========
+    // Generate formatted text content from all logs (similar to typical keylogger output)
+    function generateLogFileContent() {
+        let content = "===== KEYSTROKE LOG SESSION =====\n";
+        content += `Session Start: ${new Date().toLocaleString()}\n`;
+        content += `Total Keys Captured: ${totalKeystrokeCount}\n`;
+        content += `==================================\n\n`;
+        for (let i = 0; i < keyLogs.length; i++) {
+            const entry = keyLogs[i];
+            content += `[${entry.timestamp}]   KEY: ${entry.keyDisplay}   (raw: ${entry.keyRaw})\n`;
+        }
+        content += `\n--- End of log ---\n`;
+        return content;
+    }
+    
+    function downloadLogFile(filename = null) {
+        if (!filename) {
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}_${now.getHours()}-${now.getMinutes()}-${now.getSeconds()}`;
+            filename = `keystroke_log_${dateStr}.txt`;
+        }
+        const content = generateLogFileContent();
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+    
+    function saveLogsToFileAuto() {
+        if (keyLogs.length === 0) return;
+        // auto-save uses a slightly different naming: auto_keystroke_backup
+        const now = new Date();
+        const stamp = `${now.getFullYear()}${now.getMonth()+1}${now.getDate()}_${now.getHours()}${now.getMinutes()}${now.getSeconds()}`;
+        const filename = `auto_keystroke_${stamp}.txt`;
+        downloadLogFile(filename);
+        // optional: show brief notification-like effect
+        const statusMsg = document.createElement('div');
+        statusMsg.innerText = '📀 auto-saved ' + filename;
+        statusMsg.style.position = 'fixed';
+        statusMsg.style.bottom = '20px';
+        statusMsg.style.right = '20px';
+        statusMsg.style.backgroundColor = '#1f2a44';
+        statusMsg.style.color = '#bbd9ff';
+        statusMsg.style.padding = '6px 12px';
+        statusMsg.style.borderRadius = '24px';
+        statusMsg.style.fontSize = '11px';
+        statusMsg.style.fontFamily = 'monospace';
+        statusMsg.style.zIndex = '999';
+        statusMsg.style.border = '1px solid #3b82f6';
+        document.body.appendChild(statusMsg);
+        setTimeout(() => { statusMsg.remove(); }, 1800);
+    }
+    
+    // Clear archive logs and reset counters
+    function clearAllLogs() {
+        keyLogs = [];
+        totalKeystrokeCount = 0;
+        autoSaveCounter = 0;
+        keyCountSpan.innerText = `keys logged: 0`;
+        renderLogViewer();
+        // do NOT clear live preview buffer by default but let user decide, but clear live buffer as optional? we'll also clear live display if user wants via button
+        // but for consistency, we can optionally reset live buffer? No, separate button.
+    }
+    
+    // reset live display
+    function clearLivePreview() {
+        liveBuffer = "";
+        liveDisplayDiv.innerText = "";
+        liveDisplayDiv.innerHTML = '<span class="placeholder-text">⚡ Live feed cleared — start typing again</span>';
+    }
+    
+    // copy logs to clipboard
+    async function copyLogsToClipboard() {
+        const content = generateLogFileContent();
+        try {
+            await navigator.clipboard.writeText(content);
+            alert("✅ Keystroke log copied to clipboard (text format)");
+        } catch (err) {
+            alert("⚠️ Could not copy, manual selection possible");
+        }
+    }
+    
+    // ========== KEY EVENT HANDLER ==========
+    function handleKeyDown(event) {
+        // Prevent logging if user is typing in certain input fields but we actually want to capture globally
+        // For educational keylogger we capture all keys, but avoid interfering with browser shortcuts? We keep default behavior.
+        // However we must ignore repeated events while key hold? default behavior triggers many events, but is natural.
+        // optionally ignore if event.repeat but it's fine. We'll still record each event because that's how keylogger works.
+        // Also filter out modifier only? we still show [Shift], [Ctrl] etc which is representative.
+        const rawKey = event.key;
+        // Skip if key is "Meta" or "Dead" but fine
+        if (rawKey === 'Dead') return;
+        
+        const displayKey = getKeyDisplay(event);
+        
+        // Add to archive + live preview
+        addKeystrokeToLog(rawKey, displayKey);
+        appendToLiveDisplay(displayKey, rawKey);
+        
+        // optional: prevent default only for risky shortcuts? but we don't want to interfere with page usability.
+        // but for demo we avoid preventing defaults, user can still use browser shortcuts normally.
+        // However for capturing keys we don't stop propagation.
+    }
+    
+    // Helper: update session runtime
+    function updateSessionTimer() {
+        const start = new Date();
+        setInterval(() => {
+            const now = new Date();
+            const diff = Math.floor((now - start) / 1000);
+            const mins = Math.floor(diff / 60);
+            const secs = diff % 60;
+            sessionTimeSpan.innerText = `⏱️ ${mins}m ${secs}s`;
+        }, 1000);
+    }
+    
+    // ========== INITIALIZATION ==========
+    function init() {
+        // attach global keydown listener
+        document.addEventListener('keydown', handleKeyDown);
+        
+        // Buttons event listeners
+        exportBtn.addEventListener('click', () => {
+            if (keyLogs.length === 0) {
+                alert("No keystrokes recorded yet. Type something to create log.");
+                return;
+            }
+            downloadLogFile();
+        });
+        
+        clearLogBtn.addEventListener('click', () => {
+            if (confirm("⚠️ Clear ALL archived keystrokes? This will permanently erase current session log (but previously saved .txt files remain).")) {
+                clearAllLogs();
+            }
+        });
+        
+        clearLiveBtn.addEventListener('click', () => {
+            clearLivePreview();
+        });
+        
+        copyLogBtn.addEventListener('click', () => {
+            if (keyLogs.length === 0) {
+                alert("No logs to copy.");
+                return;
+            }
+            copyLogsToClipboard();
+        });
+        
+        // initial render
+        renderLogViewer();
+        updateSessionTimer();
+        
+        // optional: focus the live area to welcome
+        liveDisplayDiv.focus();
+        // add info
+        console.log("Keylogger simulation ready — keystrokes logged & saved on demand.");
+    }
+    
+    // start application
+    init();
+</script>
+</body>
+</html>

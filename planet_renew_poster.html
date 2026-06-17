@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Planet Re:new | Digital Awareness Poster</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0c0f1a;
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* animated grain overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjUiIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDYiLz48L3N2Zz4=');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+        }
+
+        /* main poster container */
+        .poster {
+            max-width: 1300px;
+            width: 100%;
+            background: radial-gradient(circle at 20% 30%, #102820, #07120e);
+            border-radius: 3rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 200, 120, 0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .poster:hover {
+            transform: scale(1.01);
+        }
+
+        /* organic wave background element */
+        .organic-bg {
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(70, 210, 130, 0.2), transparent 70%);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .organic-bg-2 {
+            bottom: -20%;
+            left: -10%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(40, 180, 200, 0.2), transparent);
+            filter: blur(90px);
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* content grid */
+        .poster-content {
+            position: relative;
+            z-index: 5;
+            padding: 2.8rem 3rem 3rem 3rem;
+        }
+
+        /* header / brand */
+        .brand {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(100, 210, 140, 0.4);
+            padding-bottom: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #2ecc71;
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 12px #2ecc7180;
+        }
+
+        .logo-text h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #E6FFE9, #9bffb2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #7ccf95;
+        }
+
+        .campaign-badge {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #2ecc71;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #bef5cf;
+        }
+
+        /* main hero message */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-text .tagline {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-weight: 500;
+            color: #6fda9a;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(125deg, #f0fff4, #b3ffcf, #6effa3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text .description {
+            font-size: 1.1rem;
+            color: #ccf0dc;
+            max-width: 90%;
+            line-height: 1.5;
+            margin: 1.2rem 0;
+            font-weight: 400;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+
+        .btn-primary {
+            background: #2ecc71;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #0a2618;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            box-shadow: 0 10px 18px -6px #00000050;
+        }
+
+        .btn-primary i {
+            font-size: 1.2rem;
+        }
+
+        .btn-primary:hover {
+            background: #3be283;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -12px #1e3a2f;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2ecc71;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #c0f7d6;
+            transition: 0.2s;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-outline:hover {
+            background: #2ecc7122;
+            border-color: #9bffb9;
+            color: white;
+        }
+
+        /* visual ring / poster art */
+        .hero-visual {
+            flex: 0.9;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .earth-ring {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, #2ecc7122, #0f2a1d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: floatGlow 6s infinite ease-in-out;
+        }
+
+        .earth-core {
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle, #6effb0, #1a8046);
+            border-radius: 50%;
+            box-shadow: 0 0 35px #2ecc71;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .leaf-orbit {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed #3cdd8055;
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            animation: spin 20s linear infinite;
+        }
+
+        .leaf-orbit i {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            font-size: 1.8rem;
+            color: #b5ffcf;
+            filter: drop-shadow(0 0 4px #2ecc71);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px);}
+            50% { transform: translateY(-12px);}
+            100% { transform: translateY(0px);}
+        }
+
+        /* statistics row */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: rgba(0, 20, 10, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0;
+            border: 1px solid #2ecc7140;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #e2ffec, #5fea92);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #93d9ae;
+        }
+
+        /* call to action lower section */
+        .action-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .card {
+            background: rgba(20, 40, 28, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.4rem 1.8rem;
+            flex: 1;
+            border: 1px solid rgba(70, 210, 120, 0.5);
+            transition: all 0.25s;
+        }
+
+        .card:hover {
+            background: rgba(30, 65, 45, 0.7);
+            border-color: #2ecc71;
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: #57e68c;
+            margin-bottom: 1rem;
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #eafff0;
+        }
+
+        .card p {
+            font-size: 0.8rem;
+            color: #b4dfc5;
+            line-height: 1.4;
+        }
+
+        .footer-note {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #29734b;
+            font-size: 0.7rem;
+            color: #70b88b;
+            flex-wrap: wrap;
+        }
+
+        .hashtags {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hashtags span {
+            background: #1e3f2d;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 800px) {
+            .poster-content {
+                padding: 1.5rem;
+            }
+            .hero-text .description {
+                max-width: 100%;
+            }
+            .stats-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .stat-item {
+                width: 100%;
+            }
+        }
+
+        /* modal for demo join */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-card {
+            background: #112217;
+            max-width: 400px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid #2ecc71;
+            text-align: center;
+            box-shadow: 0 30px 40px black;
+        }
+        .modal-card h3 {
+            color: #b3ffcc;
+            margin-bottom: 1rem;
+        }
+        .modal-card input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 40px;
+            border: none;
+            background: #2a3a2e;
+            color: white;
+            font-family: inherit;
+        }
+        .modal-card button {
+            background: #2ecc71;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .close-modal {
+            margin-top: 12px;
+            background: transparent;
+            color: #7eae8a;
+            border: 1px solid #7eae8a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster">
+    <div class="organic-bg"></div>
+    <div class="organic-bg-2"></div>
+    <div class="poster-content">
+        <!-- Branding row -->
+        <div class="brand">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>Planet Re:new</h2>
+                    <p>#RegenerateEarth</p>
+                </div>
+            </div>
+            <div class="campaign-badge">
+                <i class="fas fa-globe-americas"></i> 2026 GLOBAL IMPACT
+            </div>
+        </div>
+
+        <!-- Hero section -->
+        <div class="hero">
+            <div class="hero-text">
+                <div class="tagline"><i class="fas fa-leaf"></i> ACT NOW · RESTORE NATURE</div>
+                <h1>One Planet.<br>One Mission.<br><span style="color:#bef5cf;">RENEWAL.</span></h1>
+                <p class="description">Join the largest green revival — restore forests, clean oceans, and redefine our future. From local action to global shift, every footprint counts.</p>
+                <div class="cta-group">
+                    <button class="btn-primary" id="joinCampaignBtn"><i class="fas fa-hands-helping"></i> Join the Movement</button>
+                    <button class="btn-outline" id="pledgeBtn"><i class="fas fa-tree"></i> Take Pledge</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="earth-ring">
+                    <div class="earth-core">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <div class="leaf-orbit">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- impact stats -->
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-number">2.5M+</div>
+                <div class="stat-label">Trees Planted</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">148K</div>
+                <div class="stat-label">Tons Plastic Removed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">87</div>
+                <div class="stat-label">Countries Active</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1.2M</div>
+                <div class="stat-label">Volunteers</div>
+            </div>
+        </div>
+
+        <!-- Actionable cards -->
+        <div class="action-cards">
+            <div class="card">
+                <i class="fas fa-recycle"></i>
+                <h4>Zero Waste Pledge</h4>
+                <p>Reduce, reuse, reshape — commit to a plastic-free lifestyle & get exclusive digital toolkit.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-solar-panel"></i>
+                <h4>Renewable Future</h4>
+                <p>Switch to clean energy, support solar & wind projects — power communities sustainably.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-user"></i>
+                <h4>Eco-Education</h4>
+                <p>Schools, workshops, digital summits — empower the next generation of green leaders.</p>
+            </div>
+        </div>
+
+        <!-- footer + social/hashtags -->
+        <div class="footer-note">
+            <div><i class="far fa-calendar-alt"></i> APRIL 22–30 · EARTH WEEK 2026</div>
+            <div class="hashtags">
+                <span>#RenewEarth</span>
+                <span>#OnePlanetOneFuture</span>
+                <span>#ActForNature</span>
+            </div>
+            <div><i class="fas fa-share-alt"></i> join the conversation</div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Join Campaign -->
+<div id="joinModal" class="modal">
+    <div class="modal-card">
+        <i class="fas fa-seedling" style="font-size: 2.5rem; color:#2ecc71;"></i>
+        <h3>Become a Planet Re:new Advocate</h3>
+        <p style="color: #aee9c2; font-size: 0.8rem;">Join thousands of changemakers</p>
+        <input type="text" placeholder="Your Name" id="volunteerName">
+        <input type="email" placeholder="Email address" id="volunteerEmail">
+        <button id="submitJoinBtn"><i class="fas fa-check-circle"></i> Join Now</button>
+        <button class="close-modal" id="closeModalBtn">Cancel</button>
+    </div>
+</div>
+
+<!-- Success modal (mini) -->
+<div id="successToast" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1f3f2e; color: #c6ffdb; padding: 12px 28px; border-radius: 60px; font-weight: bold; z-index: 2000; backdrop-filter: blur(12px); border-left: 5px solid #2ecc71; display: none; align-items: center; gap: 10px; font-family: monospace; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+    <i class="fas fa-leaf"></i> <span id="toastMsg">Thank you! Welcome to the renewal family.</span>
+</div>
+
+<script>
+    // Interactive Digital Poster: brand campaign interactions (PR / Marketing simulation)
+    const modal = document.getElementById('joinModal');
+    const joinBtn = document.getElementById('joinCampaignBtn');
+    const pledgeBtn = document.getElementById('pledgeBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const submitJoin = document.getElementById('submitJoinBtn');
+    const toast = document.getElementById('successToast');
+
+    function showToastMessage(message) {
+        const toastMsgSpan = document.getElementById('toastMsg');
+        toastMsgSpan.innerText = message;
+        toast.style.display = 'flex';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3200);
+    }
+
+    // open modal
+    joinBtn.addEventListener('click', () => {
+        modal.style.display = 'flex';
+    });
+
+    // close modal
+    closeModalBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+    });
+
+    // submit join action (marketing simulation)
+    submitJoin.addEventListener('click', () => {
+        const nameInput = document.getElementById('volunteerName');
+        const emailInput = document.getElementById('volunteerEmail');
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        if (name === "" || email === "") {
+            showToastMessage("🌱 Please enter both name & email to join!");
+            return;
+        }
+        if (!email.includes("@") || !email.includes(".")) {
+            showToastMessage("📧 Provide a valid email address");
+            return;
+        }
+        // simulate PR campaign signup success
+        showToastMessage(`✨ Thanks ${name}! You're now part of #RenewEarth movement. Check your inbox.`);
+        modal.style.display = 'none';
+        nameInput.value = '';
+        emailInput.value = '';
+        // additional marketing flair
+        const statNumbers = document.querySelectorAll('.stat-number');
+        // optional micro animation
+        statNumbers.forEach(el => {
+            el.style.transform = 'scale(1.05)';
+            setTimeout(() => { el.style.transform = ''; }, 300);
+        });
+    });
+
+    // Pledge button interaction (alternative CTA)
+    pledgeBtn.addEventListener('click', () => {
+        showToastMessage("🌿 You took the green pledge! Share your promise using #RenewEarth");
+        // micro interaction: animate the earth ring
+        const ring = document.querySelector('.earth-ring');
+        ring.style.transform = 'scale(1.02)';
+        setTimeout(() => ring.style.transform = '', 400);
+    });
+
+    // Additional hover/dynamic effect for stats (enhances digital flyer feel)
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const title = card.querySelector('h4')?.innerText || "initiative";
+            showToastMessage(`💚 Learn more about "${title}" — visit our campaign hub soon!`);
+        });
+    });
+
+    // small ripple effect for brand badge
+    const badge = document.querySelector('.campaign-badge');
+    if(badge) {
+        badge.addEventListener('click', () => {
+            showToastMessage("🌎 Planet Re:new — Global PR campaign for climate justice & restoration.");
+        });
+    }
+
+    // auto-reveal digital poster modern touch: changing leaf orbit speed?
+    console.log("digital poster ready — Planet Re:new awareness flyer");
+</script>
+
+<!-- additional style for micro-interactions -->
+<style>
+    .stat-number, .card, .btn-primary, .btn-outline {
+        transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .earth-ring .earth-core i {
+        filter: drop-shadow(0 0 5px #2ecc71);
+        animation: subtlePulse 2s infinite;
+    }
+    @keyframes subtlePulse {
+        0% { opacity: 0.7; transform: scale(1);}
+        100% { opacity: 1; transform: scale(1.02);}
+    }
+    .poster {
+        transition: box-shadow 0.4s;
+    }
+    .poster:hover {
+        box-shadow: 0 40px 60px -15px black, 0 0 0 1px #2ecc71aa;
+    }
+    .btn-primary, .btn-outline {
+        cursor: pointer;
+    }
+    i, button {
+        cursor: pointer;
+    }
+    ::selection {
+        background: #2ecc7150;
+        color: #fff;
+    }
+</style>
+</body>
+</html>
